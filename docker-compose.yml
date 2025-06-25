@@ -1,0 +1,9 @@
+services:
+  backend:
+    build: ./backend
+    volumes:
+      - ./backend:/app          # Hot-Reload
+      - ./media:/app/media      # ← hier /app/media
+    ports:
+      - "8000:8000"
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
