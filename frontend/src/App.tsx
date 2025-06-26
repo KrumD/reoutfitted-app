@@ -1,23 +1,16 @@
-import { Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import LandingPage from "./pages/LandingPage";
 import ClothingPage from "./pages/ClothingPage";
 import OutfitBuilderPage from "./pages/OutfitBuilderPage";
 
-function App() {
+export default function App() {
   return (
     <Router>
-      <div className="p-4">
-        <h1 className="text-2xl font-bold mb-4">👕 ReOutfitted</h1>
-        <nav className="mb-4 space-x-4">
-          <Link to="/" className="text-blue-600 hover:underline">Meine Garderobe</Link>
-          <Link to="/outfit" className="text-blue-600 hover:underline">Outfit zusammenstellen</Link>
-        </nav>
-        <Routes>
-          <Route path="/" element={<ClothingPage />} />
-          <Route path="/outfit" element={<OutfitBuilderPage />} />
-        </Routes>
-      </div>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/garderobe" element={<ClothingPage />} />
+        <Route path="/outfit" element={<OutfitBuilderPage />} />
+      </Routes>
     </Router>
   );
 }
-
-export default App;
