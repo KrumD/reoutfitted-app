@@ -12,14 +12,39 @@ export default function OutfitBuilderPage() {
   const choose = (cat: string, item: ClothingItem) =>
     setSelection(prev => ({ ...prev, [cat]: item }));
 
-  const saveOutfit = () => {
-    const ids = Object.values(selection).filter(Boolean).map(i => i!.id);
-    alert("Gespeichert (Mock). IDs: " + ids.join(", "));
-    // Später: fetch("/outfits", { method:"POST", body: JSON.stringify({user_id:1, clothing_ids: ids}) })
+  const saveOutfit = async () => {
+  const clothing_item_ids = Object.values(selection)
+    .filter(Boolean)
+    .map((i) => i!.id);
+
+  const payload = {
+    user_id: 1,
+    clothing_item_ids,
+    event_tag: "Alltag",
+    weather_tag: "Sonne",
+    liked: false,
+    is_public: false,
+    geo_bucket: "DE-BY",
   };
 
+  try {
+    const res = await fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:8000"}/outfits`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) throw new Error("Fehler beim Speichern");
+    alert("Outfit gespeichert!");
+  } catch (err) {
+    console.error(err);
+    alert("Fehler beim Speichern.");
+  }
+};
+
+
   return (
-    <div className="max-w-4xl mx-auto p-4">
+    <div className="space-y-4">
       <h1 className="text-2xl font-bold mb-2">Outfit zusammenstellen</h1>
       <Link to="/" className="underline text-blue-600">← zurück zur Garderobe</Link>
 

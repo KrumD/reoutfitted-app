@@ -68,70 +68,72 @@ export default function ClothingPage() {
 
   /* ------------------------ UI ------------------------------------ */
   return (
-    <div className="max-w-lg mx-auto p-4">
-      <h1 className="text-2xl font-bold mb-2">Meine Garderobe</h1>
-
-      <Link to="/outfit" className="underline text-blue-600">
+  <div className="space-y-6">
+    <div className="flex justify-between items-center">
+      <h1 className="text-3xl font-bold">👕 Meine Garderobe</h1>
+      <Link to="/outfit" className="text-blue-600 underline">
         Outfit bauen →
       </Link>
-
-      {/* Formular */}
-      <form onSubmit={handleSubmit} className="space-y-2 mb-6 mt-4">
-        <select
-          name="category"
-          value={form.category}
-          onChange={handleChange}
-          className="w-full border p-2 rounded"
-        >
-          {CATEGORIES.map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
-
-        {["colour", "size", "fabric"].map((f) => (
-          <input
-            key={f}
-            name={f}
-            placeholder={f}
-            value={(form as any)[f]}
-            onChange={handleChange}
-            className="w-full border p-2 rounded"
-          />
-        ))}
-
-        <input
-          type="file"
-          accept="image/*"
-          onChange={handleFile}
-          className="w-full"
-        />
-
-        <button className="bg-blue-600 text-white px-4 py-2 rounded">
-          Speichern
-        </button>
-      </form>
-
-      {/* Liste */}
-      {items.length === 0 ? (
-        <p className="text-gray-500">Keine Kleidungsstücke gefunden.</p>
-      ) : (
-        <ul className="space-y-2">
-          {items.map((item) => (
-            <li key={item.id} className="border rounded p-2 flex gap-3">
-              {item.image_path && (
-                <img
-                  src={item.image_path}
-                  className="w-16 h-16 object-cover rounded"
-                />
-              )}
-              <span>
-                <b>{item.category}</b> – {item.colour}, {item.size},{" "}
-                {item.fabric}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
-  );
+
+    {/* Formular */}
+    <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-white shadow p-4 rounded">
+      <select
+        name="category"
+        value={form.category}
+        onChange={handleChange}
+        className="border p-2 rounded"
+      >
+        {CATEGORIES.map((c) => (
+          <option key={c}>{c}</option>
+        ))}
+      </select>
+
+      {["colour", "size", "fabric"].map((f) => (
+        <input
+          key={f}
+          name={f}
+          placeholder={f}
+          value={(form as any)[f]}
+          onChange={handleChange}
+          className="border p-2 rounded"
+        />
+      ))}
+
+      <input
+        type="file"
+        accept="image/*"
+        onChange={handleFile}
+        className="col-span-full"
+      />
+
+      <button className="bg-blue-600 text-white px-4 py-2 rounded col-span-full">
+        Speichern
+      </button>
+    </form>
+
+    {/* Liste */}
+    {items.length === 0 ? (
+      <p className="text-gray-500">Keine Kleidungsstücke gefunden.</p>
+    ) : (
+      <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {items.map((item) => (
+          <li key={item.id} className="border rounded p-3 flex gap-3 bg-white shadow-sm">
+            {item.image_path && (
+              <img
+                src={item.image_path}
+                className="w-16 h-16 object-cover rounded"
+              />
+            )}
+            <span className="text-sm">
+              <b>{item.category}</b><br />
+              {item.colour}, {item.size}, {item.fabric}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+);
+
 }
