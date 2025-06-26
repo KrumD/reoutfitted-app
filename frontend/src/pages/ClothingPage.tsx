@@ -14,6 +14,15 @@ interface ClothingItem {
   image_path?: string;
 }
 
+interface FormState {
+  user_id: number;
+  category: string;
+  colour: string;
+  size: string;
+  fabric: string;
+  image?: File;
+}
+
 /* ---------- API-Prefix ---------- */
 // Läuft ein Vite-Proxy, funktioniert "/clothing" weiterhin.
 // Fallback direkt aufs Backend-Port, falls Proxy fehlt.
@@ -23,13 +32,13 @@ const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 export default function ClothingPage() {
   /* --- State ------------------------------------------------------- */
   const [items, setItems] = useState<ClothingItem[]>([]);
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<FormState>({
     user_id: 1,
     category: CATEGORIES[0],
     colour: "",
     size: "",
     fabric: "",
-    image: undefined as File | undefined,
+    image: undefined,
   });
 
   /* --- Daten laden ------------------------------------------------- */
@@ -54,9 +63,9 @@ export default function ClothingPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const data = new FormData();
-    Object.entries(form).forEach(
-      ([k, v]) => v && data.append(k, v as any)
-    );
+    Object.entries(form).forEach(([k, v]) => {
+      if (v) data.append(k, v as string | Blob);
+    });
 
     await fetch(`${API}/clothing`, { method: "POST", body: data });
     // Liste neu laden
@@ -89,16 +98,16 @@ export default function ClothingPage() {
         ))}
       </select>
 
-      {["colour", "size", "fabric"].map((f) => (
-        <input
-          key={f}
-          name={f}
-          placeholder={f}
-          value={(form as any)[f]}
-          onChange={handleChange}
-          className="border p-2 rounded"
-        />
-      ))}
+        {["colour", "size", "fabric"].map((f) => (
+          <input
+            key={f}
+            name={f}
+            placeholder={f}
+            value={(form as any)[f]}
+            onChange={handleChange}
+            className="w-full border p-2 rounded"
+          />
+        ))}
 
       <input
         type="file"
