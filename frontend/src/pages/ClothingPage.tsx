@@ -103,7 +103,7 @@ export default function ClothingPage() {
             key={f}
             name={f}
             placeholder={f}
-            value={(form as any)[f]}
+            value={form[f as keyof FormState] as string}
             onChange={handleChange}
             className="w-full border p-2 rounded"
           />
