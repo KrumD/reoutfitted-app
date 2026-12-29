@@ -252,6 +252,7 @@ export function App() {
 
       <footer className="fuss">
         <a href="https://doudieh.de/">{t.fuss.von}</a>
+        <a href="https://github.com/KrumD/reoutfitted-app">{t.fuss.code}</a>
         <a href="https://doudieh.de/impressum.html">{t.fuss.impressum}</a>
         <a href="https://doudieh.de/datenschutz.html">{t.fuss.datenschutz}</a>
       </footer>

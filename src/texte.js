@@ -150,7 +150,7 @@ const de = {
   },
   fehlerSpeichern: 'Speichern hat nicht geklappt. Vielleicht ist der Speicher voll.',
   keinSpeicher: 'Dieser Browser gibt keinen Speicher frei, etwa im privaten Modus. Deine Daten lassen sich gerade nicht speichern.',
-  fuss: { von: 'Ein Projekt von Karam Doudieh', impressum: 'Impressum', datenschutz: 'Datenschutz' },
+  fuss: { von: 'Ein Projekt von Karam Doudieh', code: 'Quelltext', impressum: 'Impressum', datenschutz: 'Datenschutz' },
   laedt: 'Lädt …',
 };
 
@@ -305,7 +305,7 @@ const en = {
   },
   fehlerSpeichern: 'Saving failed. The storage may be full.',
   keinSpeicher: 'This browser does not allow storage, for example in private mode. Your data cannot be saved right now.',
-  fuss: { von: 'A project by Karam Doudieh', impressum: 'Imprint', datenschutz: 'Privacy' },
+  fuss: { von: 'A project by Karam Doudieh', code: 'Source code', impressum: 'Imprint', datenschutz: 'Privacy' },
   laedt: 'Loading …',
 };
 
